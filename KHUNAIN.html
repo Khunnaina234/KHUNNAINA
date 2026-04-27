@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAYOM - Tovuti ya Utalii</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gold-gradient: linear-gradient(135deg, #f5af19 0%, #f12711 100%);
+            --ocean-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #0f0f23;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #f8f9fa;
+        }
+        
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(15, 15, 35, 0.95) !important;
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+        }
+        
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            margin: 0 15px;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-gradient);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .lang-btn {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Hero Carousel */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .carousel-item {
+            height: 100vh;
+        }
+        
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            filter: brightness(0.4);
+        }
+        
+        .carousel-caption {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 90%;
+            max-width: 900px;
+        }
+        
+        .carousel-caption h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .carousel-caption p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .btn-shine {
+            background: var(--gold-gradient);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-shine:hover::before {
+            left: 100%;
+        }
+        
+        .btn-shine:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(245, 175, 25, 0.4);
+            color: white;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .icon-1 { background: var(--primary-gradient); }
+        .icon-2 { background: var(--secondary-gradient); }
+        .icon-3 { background: var(--ocean-gradient); }
+        .icon-4 { background: var(--gold-gradient); }
+        
+        /* Destinations Section */
+        .destinations-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .destinations-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+        
+        .destinations-section .section-title h2,
+        .destinations-section .section-title p {
+            color: white;
+            -webkit-text-fill-color: white;
+        }
+        
+        .destination-card {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            height: 400px;
+            cursor: pointer;
+        }
+        
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .destination-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 30px;
+            color: white;
+        }
+        
+        .destination-overlay h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .price-tag {
+            background: var(--gold-gradient);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: var(--dark-bg);
+            color: white;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        
+        /* Testimonials */
+        .testimonials-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            text-align: center;
+            margin: 20px;
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid;
+            border-image: var(--primary-gradient) 1;
+            margin-bottom: 20px;
+        }
+        
+        .stars {
+            color: #f5af19;
+            margin-bottom: 15px;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);
+            color: white;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            background: rgba(255,255,255,0.15);
+            border-color: #667eea;
+            outline: none;
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a0a1a;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-brand {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin: 0 10px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-gradient);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #667eea;
+        }
+        
+        /* Floating Animation */
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .carousel-caption h1 {
+                font-size: 2.5rem;
+            }
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0f23;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">NAYOM</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home" data-sw="Nyumbani" data-en="Home">Nyumbani</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#destinations" data-sw="Sehemu" data-en="Destinations">Sehemu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features" data-sw="Huduma" data-en="Services">Huduma</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" data-sw="Kuhusu" data-en="About">Kuhusu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" data-sw="Mawasiliano" data-en="Contact">Mawasiliano</a></li>
+                    <li class="nav-item ms-3">
+                        <button class="lang-btn" onclick="toggleLanguage()">
+                            <i class="fas fa-globe me-2"></i><span id="langText">English</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <section id="home" class="hero-section">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1920" class="d-block w-100" alt="Beach">
+                    <div class="carousel-caption">
+                        <h1 class="lang" data-sw="Gundua Uzuri wa Dunia" data-en="Discover World's Beauty">Gundua Uzuri wa Dunia</h1>
+                        <p class="lang" data-sw="Safari za kipekee zinazokufikisha mahali pa ndoto zako" data-en="Unique journeys that take you to your dream destinations">Safari za kipekee zinazokufikisha mahali pa ndoto zako</p>
+                        <button class="btn-shine lang" data-sw="Anza Safari" data-en="Start Journey">Anza Safari</button>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920" class="d-block w-100" alt="Mountains">
+                    <div class="carousel-caption">
+                        <h1 class="lang" data-sw="Kilele cha Mila na Utamaduni" data-en="Peak of Culture & Tradition">Kilele cha Mila na Utamaduni</h1>
+                        <p class="lang" data-sw="Uzoefu wa kipekee wa utalii wa kiutamaduni" data-en="A unique experience of cultural tourism">Uzoefu wa kipekee wa utalii wa kiutamaduni</p>
+                        <button class="btn-shine lang" data-sw="Jifunze Zaidi" data-en="Learn More">Jifunze Zaidi</button>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1920" class="d-block w-100" alt="Safari">
+                    <div class="carousel-caption">
+                        <h1 class="lang" data-sw="Safari ya Kipekee Afrika" data-en="Unique African Safari">Safari ya Kipekee Afrika</h1>
+                        <p class="lang" data-sw="Matembezi ya kifahari katika mbuga za wanyama za Afrika" data-en="Luxury walks in Africa's wildlife parks">Matembezi ya kifahari katika mbuga za wanyama za Afrika</p>
+                        <button class="btn-shine lang" data-sw="Weka Nafasi" data-en="Book Now">Weka Nafasi</button>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920" class="d-block w-100" alt="Ocean">
+                    <div class="carousel-caption">
+                        <h1 class="lang" data-sw="Furaha yaPwani za Kijani" data-en="Joy of Tropical Beaches">Furaha ya Pwani za Kijani</h1>
+                        <p class="lang" data-sw="Pumziko la kipekee kwenye pwani za kijani duniani" data-en="A unique retreat on the world's tropical beaches">Pumziko la kipekee kwenye pwani za kijani duniani</p>
+                        <button class="btn-shine lang" data-sw="Gundua" data-en="Explore">Gundua</button>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="lang" data-sw="Kwanini NAYOM?" data-en="Why NAYOM?">Kwanini NAYOM?</h2>
+                <p class="lang" data-sw="Tunatoa huduma bora za utalii duniani kote" data-en="We offer the best travel services worldwide">Tunatoa huduma bora za utalii duniani kote</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon icon-1">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="lang" data-sw="Usalama wa Kwanza" data-en="Safety First">Usalama wa Kwanza</h4>
+                        <p class="lang" data-sw="Tuhakikisha usalama wako wakati wote wa safari" data-en="We ensure your safety throughout the journey">Tuhakikisha usalama wako wakati wote wa safari</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon icon-2">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <h4 class="lang" data-sw="Bei Nafuu" data-en="Best Prices">Bei Nafuu</h4>
+                        <p class="lang" data-sw="Ofa bora zaidi za bei kwa safari zako" data-en="The best price offers for your trips">Ofa bora zaidi za bei kwa safari zako</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon icon-3">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4 class="lang" data-sw="Msaada 24/7" data-en="24/7 Support">Msaada 24/7</h4>
+                        <p class="lang" data-sw="Timu yetu iko tayari kukusaidia muda wowote" data-en="Our team is ready to help you anytime">Timu yetu iko tayari kukusaidia muda wowote</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon icon-4">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4 class="lang" data-sw="Uzoefu wa Kipekee" data-en="Unique Experience">Uzoefu wa Kipekee</h4>
+                        <p class="lang" data-sw="Safari zilizobuniwa kwa mahitaji yako maalum" data-en="Trips designed for your specific needs">Safari zilizobuniwa kwa mahitaji yako maalum</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="destinations-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="lang" data-sw="Sehemu Maarufu" data-en="Popular Destinations">Sehemu Maarufu</h2>
+                <p class="lang" data-sw="Chagua kati ya vivutio bora duniani" data-en="Choose from the world's best attractions">Chagua kati ya vivutio bora duniani</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=800" alt="Zanzibar">
+                        <div class="destination-overlay">
+                            <h4>Zanzibar, Tanzania</h4>
+                            <p class="lang" data-sw="Pwani za kijani na utamaduni wa kiswahili" data-en="Tropical beaches and Swahili culture">Pwani za kijani na utamaduni wa kiswahili</p>
+                            <span class="price-tag">$1,200</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=800" alt="Serengeti">
+                        <div class="destination-overlay">
+                            <h4>Serengeti, Tanzania</h4>
+                            <p class="lang" data-sw="Mbuga kubwa ya wanyama wa porini" data-en="The great wildlife park">Mbuga kubwa ya wanyama wa porini</p>
+                            <span class="price-tag">$2,500</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=800" alt="Kilimanjaro">
+                        <div class="destination-overlay">
+                            <h4>Kilimanjaro</h4>
+                            <p class="lang" data-sw="Kilele cha juu zaidi barani Afrika" data-en="The highest peak in Africa">Kilele cha juu zaidi barani Afrika</p>
+                            <span class="price-tag">$1,800</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1559628233-100c798642d4?w=800" alt="Maasai">
+                        <div class="destination-overlay">
+                            <h4>Maasai Mara, Kenya</h4>
+                            <p class="lang" data-sw="Ushuhuda wa uhamaji wa wanyama" data-en="Witness the great migration">Ushuhuda wa uhamaji wa wanyama</p>
+                            <span class="price-tag">$2,200</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali">
+                        <div class="destination-overlay">
+                            <h4>Bali, Indonesia</h4>
+                            <p class="lang" data-sw="Kisiwa cha kupendeza cha kiasili" data-en="The enchanting natural island">Kisiwa cha kupendeza cha kiasili</p>
+                            <span class="price-tag">$1,500</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" alt="Paris">
+                        <div class="destination-overlay">
+                            <h4>Paris, Ufaransa</h4>
+                            <p class="lang" data-sw="Jiji la upendo na mtindo" data-en="The city of love and fashion">Jiji la upendo na mtindo</p>
+                            <span class="price-tag">$1,900</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="15000">0</div>
+                        <div class="stat-label lang" data-sw="Wateja Waliofurahia" data-en="Happy Clients">Wateja Waliofurahia</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label lang" data-sw="Sehemu Zilizotembelewa" data-en="Destinations Visited">Sehemu Zilizotembelewa</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="120">0</div>
+                        <div class="stat-label lang" data-sw="Wakalimu Waliopo" data-en="Expert Guides">Wakalimu Waliopo</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="10">0</div>
+                        <div class="stat-label lang" data-sw="Miaka ya Uzoefu" data-en="Years Experience">Miaka ya Uzoefu</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="lang" data-sw="Wateja Wetu Wanachosema" data-en="What Our Clients Say">Wateja Wetu Wanachosema</h2>
+                <p class="lang" data-sw="Shuhuda za kweli kutoka kwa wateja wetu" data-en="Real testimonials from our clients">Shuhuda za kweli kutoka kwa wateja wetu</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card float-animation">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" class="testimonial-img" alt="Client">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="lang" data-sw="'Safari yangu ya Zanzibar ilikuwa ya kipekee kabisa! NAYOM walinifanyia mpango mzima.'" data-en="'My Zanzibar trip was absolutely unique! NAYOM planned everything for me.'">"Safari yangu ya Zanzibar ilikuwa ya kipekee kabisa! NAYOM walinifanyia mpango mzima."</p>
+                        <h5>Amina Juma</h5>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card float-animation" style="animation-delay: 0.5s;">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" class="testimonial-img" alt="Client">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="lang" data-sw="'Kupanda Kilimanjaro kupitia NAYOM kilikuwa ndoto iliyotimia. Huduma bora sana!'" data-en="'Climbing Kilimanjaro through NAYOM was a dream come true. Excellent service!'">"Kupanda Kilimanjaro kupitia NAYOM kilikuwa ndoto iliyotimia. Huduma bora sana!"</p>
+                        <h5>John Mwangi</h5>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card float-animation" style="animation-delay: 1s;">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200" class="testimonial-img" alt="Client">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="lang" data-sw="'Nimependa safari yetu ya Serengeti. NAYOM ni wataalamu wa kweli wa utalii.'" data-en="'I loved our Serengeti safari. NAYOM are true travel experts.'">"Nimependa safari yetu ya Serengeti. NAYOM ni wataalamu wa kweli wa utalii."</p>
+                        <h5>Sarah Kimaro</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="lang" data-sw="Wasiliana Nasi" data-en="Contact Us" style="font-size: 2.8rem; font-weight: 700; margin-bottom: 20px;">Wasiliana Nasi</h2>
+                    <p class="lang" data-sw="Tupo hapa kukusaidia kupanga safari yako ya ndoto. Tuma ujumbe wako leo!" data-en="We are here to help you plan your dream trip. Send your message today!">Tupo hapa kukusaidia kupanga safari yako ya ndoto. Tuma ujumbe wako leo!</p>
+                    <div class="mt-4">
+                        <p><i class="fas fa-map-marker-alt me-3 text-warning"></i> Dar es Salaam, Tanzania</p>
+                        <p><i class="fas fa-phone me-3 text-warning"></i> +255 123 456 789</p>
+                        <p><i class="fas fa-envelope me-3 text-warning"></i> info@nayom.travel</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <form class="contact-form">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control lang-placeholder" data-sw="Jina Lako" data-en="Your Name" placeholder="Jina Lako">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="email" class="form-control lang-placeholder" data-sw="Barua Pepe" data-en="Email" placeholder="Barua Pepe">
+                            </div>
+                        </div>
+                        <input type="text" class="form-control lang-placeholder" data-sw="Mada" data-en="Subject" placeholder="Mada">
+                        <textarea rows="5" class="form-control lang-placeholder" data-sw="Ujumbe Wako" data-en="Your Message" placeholder="Ujumbe Wako"></textarea>
+                        <button type="submit" class="btn-shine lang" data-sw="Tuma Ujumbe" data-en="Send Message">Tuma Ujumbe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <span class="footer-brand">NAYOM</span>
+                    <p class="lang" data-sw="Tunafanya ndoto zako za kusafiri ziwe kweli. Karibu katika safari ya maisha yako." data-en="We make your travel dreams come true. Welcome to the journey of your life.">Tunafanya ndoto zako za kusafiri ziwe kweli. Karibu katika safari ya maisha yako.</p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="lang" data-sw="Haraka" data-en="Quick Links">Haraka</h5>
+                    <div class="footer-links mt-3">
+                        <a href="#home" class="lang" data-sw="Nyumbani" data-en="Home">Nyumbani</a>
+                        <a href="#destinations" class="lang" data-sw="Sehemu" data-en="Destinations">Sehemu</a>
+                        <a href="#features" class="lang" data-sw="Huduma" data-en="Services">Huduma</a>
+                        <a href="#contact" class="lang" data-sw="Mawasiliano" data-en="Contact">Mawasiliano</a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="lang" data-sw="Sehemu" data-en="Destinations">Sehemu</h5>
+                    <div class="footer-links mt-3">
+                        <a href="#">Zanzibar</a>
+                        <a href="#">Serengeti</a>
+                        <a href="#">Kilimanjaro</a>
+                        <a href="#">Maasai Mara</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="lang" data-sw="Tuma Barua" data-en="Newsletter">Tuma Barua</h5>
+                    <p class="lang" data-sw="Jiunge na orodha yetu kupokea ofa maalum" data-en="Join our list to receive special offers">Jiunge na orodha yetu kupokea ofa maalum</p>
+                    <div class="input-group mt-3">
+                        <input type="email" class="form-control" placeholder="Email" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white;">
+                        <button class="btn btn-warning" type="button"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2026 NAYOM. <span class="lang" data-sw="Haki Zote Zimehifadhiwa. Imetengenezwa na KHUNNAINA" data-en="All Rights Reserved. Created by KHUNNAINA">Haki Zote Zimehifadhiwa. Imetengenezwa na KHUNNAINA</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language Toggle
+        let currentLang = 'sw';
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'sw' ? 'en' : 'sw';
+            document.getElementById('langText').textContent = currentLang === 'sw' ? 'English' : 'Kiswahili';
+            
+            // Update all elements with data-sw and data-en
+            document.querySelectorAll('[data-sw][data-en]').forEach(el => {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = el.getAttribute(`data-${currentLang}`);
+                } else {
+                    el.textContent = el.getAttribute(`data-${currentLang}`);
+                }
+            });
+            
+            // Update placeholders
+            document.querySelectorAll('.lang-placeholder').forEach(el => {
+                el.placeholder = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.boxShadow = '0 5px 20px rgba(0,0,0,0.3)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+        
+        // Stats Counter Animation
+        const statsSection = document.querySelector('.stats-section');
+        let counted = false;
+        
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target.toLocaleString() + '+';
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current).toLocaleString();
+                    }
+                }, 16);
+            });
+        }
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counted) {
+                    animateStats();
+                    counted = true;
+                }
+            });
+        });
+        
+        observer.observe(statsSection);
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
